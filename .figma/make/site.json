@@ -1,0 +1,11 @@
+{
+  "title": "kaficmenu",
+  "description": "Explore sneakers with an interactive 360-degree view, find the right size, and read customer reviews to shop with confidence.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
