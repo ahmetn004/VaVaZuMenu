@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react'
 import { categories, type CategoryId } from '../menu'
+import { useLang } from '../i18n'
 import { categoryIcons } from './Icons'
 
 const STEP = 360 / categories.length
 
 /** Swipeable 3D ring of category cards. Tap the front card to jump to that section. */
 export default function Carousel3D({ onSelect }: { onSelect: (id: CategoryId) => void }) {
+  const { t } = useLang()
   const [angle, setAngle] = useState(0)
   const [dragging, setDragging] = useState(false)
   const drag = useRef({ x: 0, start: 0, moved: 0 })
@@ -57,7 +59,7 @@ export default function Carousel3D({ onSelect }: { onSelect: (id: CategoryId) =>
               <button
                 key={c.id}
                 type="button"
-                aria-label={`Open ${c.label}`}
+                aria-label={`${t('Open')} ${t(c.label)}`}
                 onClick={() => {
                   if (drag.current.moved > 8) return
                   if (isFront) onSelect(c.id)
@@ -72,8 +74,8 @@ export default function Carousel3D({ onSelect }: { onSelect: (id: CategoryId) =>
                   <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#e9c79a] text-[#1a100b]">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <p className="font-display text-2xl leading-none text-[#f6ead9]">{c.label}</p>
-                  <p className="mt-1.5 text-xs text-[#f6ead9]/60">{c.items.length} {c.id === "dessert" ? "treats" : "drinks"}</p>
+                  <p className="font-display text-2xl leading-none text-[#f6ead9]">{t(c.label)}</p>
+                  <p className="mt-1.5 text-xs text-[#f6ead9]/60">{c.items.length} {t(c.id === 'dessert' ? 'treats' : 'drinks')}</p>
                 </div>
               </button>
             )
@@ -86,7 +88,7 @@ export default function Carousel3D({ onSelect }: { onSelect: (id: CategoryId) =>
           <button
             key={c.id}
             type="button"
-            aria-label={`Rotate to ${c.label}`}
+            aria-label={`${t('Rotate to')} ${t(c.label)}`}
             onClick={() => rotateTo(i)}
             className={`h-1.5 rounded-full transition-all duration-300 ${i === front ? 'w-6 bg-[#e9c79a]' : 'w-1.5 bg-[#f6ead9]/25'}`}
           />
