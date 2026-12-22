@@ -1,113 +1,133 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
-export type Lang = 'en' | 'bs'
+export type Lang = 'bs' | 'en' | 'it' | 'de'
 
-/** English text -> Bosnian. Anything missing falls back to the English text. */
-const bs: Record<string, string> = {
+export const LANGS: { id: Lang; name: string }[] = [
+  { id: 'bs', name: 'Bosanski' },
+  { id: 'en', name: 'English' },
+  { id: 'it', name: 'Italiano' },
+  { id: 'de', name: 'Deutsch' },
+]
+
+type Row = [bs: string, it: string, de: string]
+
+/** English text -> [Bosnian, Italian, German]. Anything missing falls back to the English text. */
+const rows: Record<string, Row> = {
   // UI
-  'Open now': 'Otvoreno',
-  'Best on Balkan est. 1981': 'Najbolji na Balkanu od 1981.',
-  "Today's menu": 'Današnji meni',
-  'Sip slow.': 'Pijuckaj polako.',
-  'Stay awhile.': 'Ostani još malo.',
-  'Menu categories': 'Kategorije menija',
-  Explore: 'Istraži',
-  'Swipe to spin, tap a card to open it': 'Prevuci za rotaciju, dodirni karticu da je otvoriš',
-  'Prices include VAT · Ask us about plant-based milk': 'Cijene uključuju PDV · Pitajte nas za biljno mlijeko',
-  'Drag to spin': 'Povuci za rotaciju',
-  Close: 'Zatvori',
-  Size: 'Veličina',
-  Open: 'Otvori',
-  'Rotate to': 'Rotiraj na',
-  treats: 'poslastica',
-  drinks: 'pića',
-  Small: 'Mala',
-  Medium: 'Srednja',
-  Large: 'Velika',
-  Language: 'Jezik',
-
-  // Tags
-  Popular: 'Popularno',
-  House: 'Preporuka kuće',
-  Fresh: 'Svježe',
+  'Best on Balkan est. 1981': ['Najbolji na Balkanu od 1981.', 'Il migliore dei Balcani dal 1981', 'Der Beste auf dem Balkan seit 1981'],
+  "Today's menu": ['Današnji meni', 'Il menu di oggi', 'Heutige Karte'],
+  'Sip slow.': ['Pijuckaj polako.', 'Sorseggia piano.', 'Langsam genießen.'],
+  'Stay awhile.': ['Ostani još malo.', 'Fermati ancora un po’.', 'Bleib noch ein wenig.'],
+  'Menu categories': ['Kategorije menija', 'Categorie del menu', 'Menükategorien'],
+  Explore: ['Istraži', 'Esplora', 'Entdecken'],
+  'Swipe to spin, tap a card to open it': [
+    'Prevuci za rotaciju, dodirni karticu da je otvoriš',
+    'Scorri per ruotare, tocca una scheda per aprirla',
+    'Wischen zum Drehen, Karte antippen zum Öffnen',
+  ],
+  'All rights reserved · Made by Ahmet': ['Sva prava zadržana · Izradio Ahmet', 'Tutti i diritti riservati · Realizzato da Ahmet', 'Alle Rechte vorbehalten · Erstellt von Ahmet'],
+  'Drag to spin': ['Povuci za rotaciju', 'Trascina per ruotare', 'Zum Drehen ziehen'],
+  Close: ['Zatvori', 'Chiudi', 'Schließen'],
+  Size: ['Veličina', 'Formato', 'Größe'],
+  Open: ['Otvori', 'Apri', 'Öffnen'],
+  'Rotate to': ['Rotiraj na', 'Ruota su', 'Drehen zu'],
+  treats: ['poslastica', 'dolci', 'Süßes'],
+  drinks: ['pića', 'bevande', 'Getränke'],
+  Small: ['Mala', 'Piccola', 'Klein'],
+  Large: ['Velika', 'Grande', 'Groß'],
+  '0.75 l': ['0,75 l', '0,75 l', '0,75 l'],
+  Juices: ['Cijeđeni', 'Spremute', 'Säfte'],
+  Fizzy: ['Gazirani', 'Frizzanti', 'Sprudel'],
+  Still: ['Negazirani', 'Non gassate', 'Still'],
+  Energy: ['Energetska', 'Energy', 'Energy'],
+  'Served hot or cold': ['Topli ili hladni', 'Caldo o freddo', 'Heiß oder kalt'],
+  'Orange, lemon, lime, lemongrass': ['Narandža, limun, limeta, limunska trava', 'Arancia, limone, lime, citronella', 'Orange, Zitrone, Limette, Zitronengras'],
+  Language: ['Jezik', 'Lingua', 'Sprache'],
 
   // Categories
-  Coffee: 'Kafa',
-  'Hot drinks': 'Topli napici',
-  'Soft drinks': 'Bezalkoholna pića',
-  Soda: 'Gazirani sokovi',
-  Desserts: 'Deserti',
-  'Single-origin beans, roasted weekly': 'Zrna jednog porijekla, pržena sedmično',
-  'Slow comfort in a cup': 'Spora ugoda u šolji',
-  'Fresh pressed, never from concentrate': 'Svježe cijeđeno, nikad iz koncentrata',
-  'Crisp, cold and bubbly': 'Svježe, hladno i pjenušavo',
-  'Sweet endings, baked in-house': 'Slatki završetak, pečen u kući',
+  'Hot drinks & coffee': ['Topli napici i kafa', 'Bevande calde e caffè', 'Heißgetränke & Kaffee'],
+  'Julius coffee': ['Julius kafa', 'Caffè Julius', 'Julius Kaffee'],
+  'Fresh juices': ['Cijeđeni sokovi', 'Spremute', 'Frisch gepresste Säfte'],
+  'Squeezed to order': ['Cijeđeno po narudžbi', 'Spremuto al momento', 'Frisch auf Bestellung gepresst'],
+  'Carbonated drinks': ['Gazirani sokovi', 'Bibite gassate', 'Kohlensäurehaltige Getränke'],
+  'Pepsi corporation': ['Pepsi korporacija', 'Gruppo Pepsi', 'Pepsi-Konzern'],
+  'Non-carbonated drinks': ['Negazirani sokovi', 'Bibite non gassate', 'Stille Getränke'],
+  'Energy drinks': ['Energetska pića', 'Bevande energetiche', 'Energydrinks'],
+  'A little extra push': ['Mali dodatni podstrek', 'Una spinta in più', 'Ein kleiner Extra-Kick'],
+  Water: ['Vode', 'Acque', 'Wasser'],
+  'Mineral and spring water': ['Mineralne i izvorske vode', 'Acque minerali e di sorgente', 'Mineral- und Quellwasser'],
+  Cakes: ['Kolači', 'Dolci', 'Kuchen'],
+  'Sweet endings': ['Slatki završetak', 'Un dolce finale', 'Süßer Abschluss'],
 
-  // Coffee
-  Cappuccino: 'Kapućino',
-  'Vavazu Signature': 'Vavazu specijal',
-  'Iced Americano': 'Ledeni americano',
-  'Short, dense, caramel crema': 'Kratak, gust, s karamelnom kremom',
-  'Espresso, steamed milk, velvet foam': 'Espresso, zagrijano mlijeko, baršunasta pjena',
-  'Double ristretto, silky microfoam': 'Dupli ristretto, svilenkasta mikropjena',
-  'Mellow espresso with lots of milk': 'Blagi espresso s puno mlijeka',
-  'Espresso, honey, sea salt, oat milk': 'Espresso, med, morska so, ovseno mlijeko',
-  'Double shot over ice and water': 'Dupli espresso preko leda i vode',
+  // Hot drinks & coffee
+  Coffee: ['Kafa', 'Caffè', 'Kaffee'],
+  'Espresso, macchiato, long espresso with cold or warm milk and more': [
+    'Espresso, macchiato, duži espresso s hladnim ili toplim mlijekom i drugo',
+    'Espresso, macchiato, espresso lungo con latte freddo o caldo e altro',
+    'Espresso, Macchiato, langer Espresso mit kalter oder warmer Milch und mehr',
+  ],
+  Cappuccino: ['Kapućino', 'Cappuccino', 'Cappuccino'],
+  'Instant coffee': ['Nescafé', 'Caffè solubile', 'Instantkaffee'],
+  'Hot Chocolate': ['Topla čokolada', 'Cioccolata calda', 'Heiße Schokolade'],
+  'Turkish Coffee': ['Turska kafa', 'Caffè turco', 'Türkischer Kaffee'],
+  Tea: ['Čaj', 'Tè', 'Tee'],
+  'Mint, chamomile, fruit tea, ginger': [
+    'Nana, kamilica, voćni čaj, đumbir',
+    'Menta, camomilla, tisana alla frutta, zenzero',
+    'Minze, Kamille, Früchtetee, Ingwer',
+  ],
 
-  // Hot drinks
-  'Hot Chocolate': 'Topla čokolada',
-  'Herbal Tea': 'Biljni čaj',
-  'Black Tea': 'Crni čaj',
-  'Belgian dark chocolate, whipped cream': 'Belgijska tamna čokolada, šlag',
-  'Ceremonial matcha, steamed milk': 'Ceremonijalna matcha, zagrijano mlijeko',
-  'Spiced black tea, cinnamon, cardamom': 'Začinjeni crni čaj, cimet, kardamom',
-  'Chamomile, mint or lemon verbena': 'Kamilica, nana ili limunska verbena',
-  'Earl Grey or English Breakfast': 'Earl Grey ili English Breakfast',
+  // Fresh juices
+  'Fresh Orange Juice': ['Cijeđena narandža', 'Spremuta d’arancia', 'Frisch gepresster Orangensaft'],
+  Lemonade: ['Limunada', 'Limonata', 'Limonade'],
 
-  // Soft drinks
-  'Fresh Orange': 'Svježa narandža',
-  'Strawberry Lemonade': 'Limunada od jagode',
-  'Iced Peach Tea': 'Ledeni čaj od breskve',
-  'Berry Smoothie': 'Smoothie od bobičastog voća',
-  'Still Water': 'Negazirana voda',
-  'Squeezed to order': 'Cijeđena po narudžbi',
-  'Strawberries, lemon, mint, ice': 'Jagode, limun, nana, led',
-  'Cold-brewed black tea, peach': 'Hladno ekstrahovan crni čaj, breskva',
-  'Mixed berries, banana, yoghurt': 'Miješano bobičasto voće, banana, jogurt',
-  '0.5 l bottle': 'Boca od 0,5 l',
+  // Carbonated
+  Tonic: ['Tonik', 'Acqua tonica', 'Tonic'],
 
-  // Soda
-  'Tonic & Lime': 'Tonik i limeta',
-  'Ginger Beer': 'Đumbir pivo',
-  'Sparkling Water': 'Gazirana voda',
-  'Classic tonic water, fresh lime': 'Klasični tonik, svježa limeta',
-  '0.33 l glass bottle': 'Staklena boca od 0,33 l',
-  'Spicy and fiery, served on ice': 'Ljuto i žestoko, služi se s ledom',
-  'Tonic, ice, a shot of espresso': 'Tonik, led, espresso',
+  // Non-carbonated
+  Apple: ['Jabuka', 'Mela', 'Apfel'],
+  Orange: ['Narandža', 'Arancia', 'Orange'],
+  Blueberry: ['Borovnica', 'Mirtillo', 'Heidelbeere'],
+  Strawberry: ['Jagoda', 'Fragola', 'Erdbeere'],
+  Peach: ['Breskva', 'Pesca', 'Pfirsich'],
 
-  // Desserts
-  Cheesecake: 'Čizkejk',
-  'Chocolate Brownie': 'Čokoladni brauni',
-  Croissant: 'Kroasan',
-  'New York style, berry compote': 'Njujorški stil, kompot od bobičastog voća',
-  'Warm, fudgy, with sea salt': 'Topao, gust, s morskom soli',
-  'Mascarpone, espresso, cocoa': 'Mascarpone, espresso, kakao',
-  'Butter croissant, baked fresh daily': 'Kroasan s maslacem, svaki dan svježe pečen',
+  // Water
+  'Knjaz Miloš Lemon': ['Knjaz Miloš limun', 'Knjaz Miloš limone', 'Knjaz Miloš Zitrone'],
+
+  // Cakes
+  Cake: ['Kolač', 'Torta', 'Kuchen'],
+  'Various kinds, the selection changes': [
+    'Razne vrste, ponuda se mijenja',
+    'Vari tipi, l’offerta cambia',
+    'Verschiedene Sorten, das Angebot wechselt',
+  ],
+  Cup: ['Kup', 'Coppa', 'Becher'],
+  'Chocolate or fruit': ['Čokoladni ili voćni', 'Al cioccolato o alla frutta', 'Schoko oder Frucht'],
 }
+
+const index: Record<Lang, number | null> = { en: null, bs: 0, it: 1, de: 2 }
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (s: string) => string }
 
 const LangContext = createContext<Ctx>({ lang: 'bs', setLang: () => {}, t: (s) => s })
 
+const readLang = (): Lang => {
+  const saved = localStorage.getItem('lang')
+  return LANGS.some((l) => l.id === saved) ? (saved as Lang) : 'bs'
+}
+
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('lang') === 'en' ? 'en' : 'bs'))
+  const [lang, setLang] = useState<Lang>(readLang)
 
   useEffect(() => {
     localStorage.setItem('lang', lang)
-    document.documentElement.lang = lang === 'bs' ? 'bs' : 'en'
+    document.documentElement.lang = lang
   }, [lang])
 
-  const t = (s: string) => (lang === 'bs' ? (bs[s] ?? s) : s)
+  const t = (s: string) => {
+    const i = index[lang]
+    return i === null ? s : (rows[s]?.[i] ?? s)
+  }
   return <LangContext.Provider value={{ lang, setLang, t }}>{children}</LangContext.Provider>
 }
 

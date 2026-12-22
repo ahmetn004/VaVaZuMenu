@@ -50,7 +50,7 @@ export default function Carousel3D({ onSelect }: { onSelect: (id: CategoryId) =>
       >
         <div
           className={`absolute inset-0 [transform-style:preserve-3d] ${dragging ? '' : 'transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]'}`}
-          style={{ transform: `translateZ(-230px) rotateY(${angle}deg)` }}
+          style={{ transform: `translateZ(-270px) rotateY(${angle}deg)` }}
         >
           {categories.map((c, i) => {
             const Icon = categoryIcons[c.id]
@@ -66,7 +66,7 @@ export default function Carousel3D({ onSelect }: { onSelect: (id: CategoryId) =>
                   else rotateTo(i)
                 }}
                 className="absolute left-1/2 top-1/2 -ml-[105px] -mt-[140px] h-[280px] w-[210px] overflow-hidden rounded-[28px] text-left shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)] ring-1 ring-white/10 [backface-visibility:hidden]"
-                style={{ transform: `rotateY(${i * STEP}deg) translateZ(230px)` }}
+                style={{ transform: `rotateY(${i * STEP}deg) translateZ(270px)` }}
               >
                 <img src={c.image} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#140c08] via-[#140c08]/30 to-transparent" />

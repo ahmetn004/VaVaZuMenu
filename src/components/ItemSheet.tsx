@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { SIZES, formatPrice, type Category, type MenuItem } from '../menu'
+import { formatPrice, type Category, type MenuItem } from '../menu'
 import { useLang } from '../i18n'
 import { CloseIcon, RotateIcon } from './Icons'
 
@@ -12,7 +12,7 @@ type Props = {
 /** Bottom sheet with a drag-to-spin 3D drink "coaster" and size selector. */
 export default function ItemSheet({ item, category, onClose }: Props) {
   const { t } = useLang()
-  const [size, setSize] = useState<(typeof SIZES)[number]['id']>('M')
+  const [size, setSize] = useState(0)
   const [spin, setSpin] = useState(0)
   const [dragging, setDragging] = useState(false)
   const start = useRef({ x: 0, spin: 0 })
@@ -20,7 +20,7 @@ export default function ItemSheet({ item, category, onClose }: Props) {
 
   useEffect(() => {
     if (item) {
-      setSize('M')
+      setSize(0)
       setSpin(-25)
       const t = setTimeout(() => setSpin(0), 50)
       return () => clearTimeout(t)
@@ -31,8 +31,7 @@ export default function ItemSheet({ item, category, onClose }: Props) {
     document.body.style.overflow = open ? 'hidden' : ''
   }, [open])
 
-  const sizeInfo = SIZES.find((s) => s.id === size)!
-  const price = item ? item.price + (item.sizes ? sizeInfo.add : 0) : 0
+  const price = item ? (item.variants?.[size]?.price ?? item.price) : 0
 
   return (
     <div className={`fixed inset-0 z-50 ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
@@ -85,8 +84,18 @@ export default function ItemSheet({ item, category, onClose }: Props) {
                   src={item.image ?? category.image}
                   alt={t(item.name)}
                   draggable={false}
-                  className="absolute inset-0 h-full w-full rounded-full object-cover ring-4 ring-[#e9c79a]/30"
+                  className="absolute inset-0 h-full w-full rounded-full object-cover ring-4 ring-[#e9c79a]/30 [backface-visibility:hidden]"
                 />
+                {/* back face */}
+                <div
+                  className="absolute inset-0 flex items-center justify-center rounded-full bg-[#3a2418] ring-4 ring-[#e9c79a]/30 [backface-visibility:hidden]"
+                  style={{ transform: 'translateZ(-13px) rotateY(180deg)' }}
+                >
+                  <div className="flex flex-col items-center gap-2">
+                    <span className="font-script text-5xl leading-none text-[#e9c79a]">VaVaZu</span>
+                    <span className="text-[11px] uppercase tracking-[0.3em] text-[#e9c79a]/70">est 1981</span>
+                  </div>
+                </div>
               </div>
               <div className="absolute -bottom-6 left-1/2 h-6 w-40 -translate-x-1/2 rounded-[50%] bg-black/50 blur-xl" />
             </div>
@@ -101,21 +110,21 @@ export default function ItemSheet({ item, category, onClose }: Props) {
               </div>
               <p className="font-display text-2xl text-[#e9c79a]">{formatPrice(price)}</p>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-[#f6ead9]/65">{t(item.description)}</p>
+            {item.description && <p className="mt-2 text-sm leading-relaxed text-[#f6ead9]/65">{t(item.description)}</p>}
 
-            {item.sizes && (
-              <div className="mt-6 grid grid-cols-3 gap-2" role="radiogroup" aria-label={t('Size')}>
-                {SIZES.map((s) => (
+            {item.variants && (
+              <div className="mt-6 grid gap-2" style={{ gridTemplateColumns: `repeat(${item.variants.length}, minmax(0, 1fr))` }} role="radiogroup" aria-label={t('Size')}>
+                {item.variants.map((v, i) => (
                   <button
-                    key={s.id}
+                    key={v.label}
                     type="button"
                     role="radio"
-                    aria-checked={size === s.id}
-                    onClick={() => setSize(s.id)}
-                    className={`rounded-2xl py-3 text-center transition-all ${size === s.id ? 'bg-[#e9c79a] text-[#1a100b] shadow-[0_10px_30px_-10px_#e9c79a]' : 'bg-white/5 text-[#f6ead9]/80 ring-1 ring-white/10'}`}
+                    aria-checked={size === i}
+                    onClick={() => setSize(i)}
+                    className={`rounded-2xl py-3 text-center transition-all ${size === i ? 'bg-[#e9c79a] text-[#1a100b] shadow-[0_10px_30px_-10px_#e9c79a]' : 'bg-white/5 text-[#f6ead9]/80 ring-1 ring-white/10'}`}
                   >
-                    <span className="block text-sm font-semibold">{t(s.label)}</span>
-                    <span className="block text-[11px] opacity-70">{s.ml} ml</span>
+                    <span className="block text-sm font-semibold">{t(v.label)}</span>
+                    <span className="block text-[11px] opacity-70">{formatPrice(v.price)}</span>
                   </button>
                 ))}
               </div>

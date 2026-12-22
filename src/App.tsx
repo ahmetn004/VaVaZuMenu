@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import heroImg from './assets/vavazu.png'
-import { categories, formatPrice, type Category, type CategoryId, type MenuItem } from './menu'
+import { categories, formatItemPrice, type Category, type CategoryId, type MenuItem } from './menu'
 import { categoryIcons } from './components/Icons'
 import TiltCard from './components/TiltCard'
 import Carousel3D from './components/Carousel3D'
 import ItemSheet from './components/ItemSheet'
 import { useLang } from './i18n'
+import LangMenu from './components/LangMenu'
 import Preloader from './components/Preloader'
 
 export default function App() {
-  const { lang, setLang, t } = useLang()
-  const [active, setActive] = useState<CategoryId>('coffee')
+  const { t } = useLang()
+  const [active, setActive] = useState<CategoryId>('hot')
   const [selected, setSelected] = useState<{ item: MenuItem; category: Category } | null>(null)
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
   const navRef = useRef<HTMLDivElement>(null)
@@ -52,21 +53,7 @@ export default function App() {
             </p>
             <p className="text-[11px] uppercase tracking-[0.25em] text-[#f6ead9]/40">{t('Best on Balkan est. 1981')}</p>
           </div>
-          <div>
-            <div role="group" aria-label={t('Language')} className="flex rounded-full bg-white/5 p-0.5 text-[11px] font-semibold ring-1 ring-white/10">
-              {(['bs', 'en'] as const).map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  onClick={() => setLang(l)}
-                  aria-pressed={lang === l}
-                  className={`rounded-full px-2.5 py-1 uppercase transition-colors ${lang === l ? 'bg-[#e9c79a] text-[#1a100b]' : 'text-[#f6ead9]/60'}`}
-                >
-                  {l === 'bs' ? 'BS' : 'EN'}
-                </button>
-              ))}
-            </div>
-          </div>
+          <LangMenu />
         </header>
 
         {/* Hero */}
@@ -86,8 +73,8 @@ export default function App() {
         </section>
 
         {/* Quick buttons */}
-        <div ref={navRef} className="sticky top-0 z-30 mt-6 bg-[#140c08]/85 px-4 py-3 backdrop-blur-xl">
-          <nav className="grid grid-cols-5 gap-1.5" aria-label={t('Menu categories')}>
+        <div ref={navRef} className="sticky top-0 z-30 mt-6 bg-[#140c08]/85 px-4 py-2.5 backdrop-blur-xl">
+          <nav className="flex flex-wrap justify-center gap-1.5" aria-label={t('Menu categories')}>
             {categories.map((c) => {
               const Icon = categoryIcons[c.id]
               const on = active === c.id
@@ -97,10 +84,10 @@ export default function App() {
                   type="button"
                   onClick={() => goTo(c.id)}
                   aria-current={on}
-                  className={`flex flex-col items-center gap-1 rounded-2xl py-2.5 transition-all duration-300 active:scale-95 ${on ? 'bg-[#e9c79a] text-[#1a100b] shadow-[0_12px_30px_-12px_#e9c79a]' : 'bg-white/5 text-[#f6ead9]/75 ring-1 ring-white/10'}`}
+                  className={`flex w-[calc(25%-5px)] flex-col items-center gap-1 rounded-2xl py-2 transition-all duration-300 active:scale-95 ${on ? 'bg-[#e9c79a] text-[#1a100b] shadow-[0_12px_30px_-12px_#e9c79a]' : 'bg-white/5 text-[#f6ead9]/75 ring-1 ring-white/10'}`}
                 >
-                  <Icon className="h-5 w-5" />
-                  <span className="text-[11px] font-semibold leading-none">{t(c.label)}</span>
+                  <Icon className="h-4 w-4" />
+                  <span className="text-[11px] font-semibold leading-none">{t(c.nav)}</span>
                 </button>
               )
             })}
@@ -145,7 +132,7 @@ export default function App() {
                     onClick={() => setSelected({ item, category: c })}
                     className="flex w-full items-center gap-4 py-4 text-left transition-transform active:scale-[0.98]"
                   >
-                    <img src={item.image ?? c.image} alt="" className="h-14 w-14 shrink-0 rounded-2xl object-cover ring-1 ring-white/10" />
+                    <img src={item.image ?? c.image} alt="" loading="lazy" decoding="async" className="h-14 w-14 shrink-0 rounded-2xl object-cover ring-1 ring-white/10" />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
                         <span className="truncate font-semibold">{t(item.name)}</span>
@@ -155,9 +142,9 @@ export default function App() {
                           </span>
                         )}
                       </span>
-                      <span className="mt-0.5 block truncate text-sm text-[#f6ead9]/50">{t(item.description)}</span>
+                      <span className="mt-0.5 block truncate text-sm text-[#f6ead9]/50">{item.description ? t(item.description) : ''}</span>
                     </span>
-                    <span className="font-display shrink-0 text-lg text-[#e9c79a]">{formatPrice(item.price)}</span>
+                    <span className="font-display shrink-0 text-lg text-[#e9c79a]">{formatItemPrice(item)}</span>
                   </button>
                 </li>
               ))}
@@ -167,7 +154,7 @@ export default function App() {
 
         <footer className="px-6 pt-14 text-center text-xs text-[#f6ead9]/35">
           <p className="font-display text-xl text-[#f6ead9]/60">Vavazu.</p>
-          <p className="mt-1">{t('Prices include VAT · Ask us about plant-based milk')}</p>
+          <p className="mt-1">{t('All rights reserved · Made by Ahmet')}</p>
         </footer>
       </main>
 

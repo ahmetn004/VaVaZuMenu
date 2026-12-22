@@ -64,6 +64,33 @@ export function DessertIcon({ className }: P) {
   )
 }
 
+export function FreshIcon({ className }: P) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5.5" />
+      <path d="M12 6.5v11M6.5 12h11M8 8l8 8M16 8l-8 8" />
+    </svg>
+  )
+}
+
+export function EnergyIcon({ className }: P) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12.5L13 2Z" />
+    </svg>
+  )
+}
+
+export function WaterIcon({ className }: P) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3Z" />
+      <path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" />
+    </svg>
+  )
+}
+
 export function CloseIcon({ className }: P) {
   return (
     <svg {...base} className={className}>
@@ -84,9 +111,11 @@ export function RotateIcon({ className }: P) {
 }
 
 export const categoryIcons: Record<CategoryId, (p: P) => JSX.Element> = {
-  coffee: CoffeeIcon,
-  hot: HotIcon,
-  soft: SoftIcon,
+  hot: CoffeeIcon,
+  fresh: FreshIcon,
   soda: SodaIcon,
+  soft: SoftIcon,
+  energy: EnergyIcon,
+  water: WaterIcon,
   dessert: DessertIcon,
 }
