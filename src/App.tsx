@@ -49,7 +49,7 @@ export default function App() {
         <header className="flex items-center justify-between px-6 pt-6">
           <div>
             <p className="font-display text-3xl tracking-tight">
-              Vavazu<span className="text-[#e9c79a]">.</span>
+              VaVaZu<span className="text-[#e9c79a]">.</span>
             </p>
             <p className="text-[11px] uppercase tracking-[0.25em] text-[#f6ead9]/40">{t('Best on Balkan est. 1981')}</p>
           </div>
@@ -153,8 +153,11 @@ export default function App() {
         ))}
 
         <footer className="px-6 pt-14 text-center text-xs text-[#f6ead9]/35">
-          <p className="font-display text-xl text-[#f6ead9]/60">Vavazu.</p>
+          <p className="font-display text-xl text-[#f6ead9]/60">VaVaZu.</p>
           <p className="mt-1">{t('All rights reserved · Made by Ahmet')}</p>
+          <a href="tel:+381600444111" className="mt-1 inline-block text-[11px] text-[#f6ead9]/35">
+            +381 60 0444 111
+          </a>
         </footer>
       </main>
 

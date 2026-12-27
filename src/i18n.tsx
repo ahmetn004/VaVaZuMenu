@@ -46,7 +46,7 @@ const rows: Record<string, Row> = {
 
   // Categories
   'Hot drinks & coffee': ['Topli napici i kafa', 'Bevande calde e caffè', 'Heißgetränke & Kaffee'],
-  'Julius coffee': ['Julius kafa', 'Caffè Julius', 'Julius Kaffee'],
+  'Julius Meinl coffee': ['Julius Meinl kafa', 'Caffè Julius Meinl', 'Julius Meinl Kaffee'],
   'Fresh juices': ['Cijeđeni sokovi', 'Spremute', 'Frisch gepresste Säfte'],
   'Squeezed to order': ['Cijeđeno po narudžbi', 'Spremuto al momento', 'Frisch auf Bestellung gepresst'],
   'Carbonated drinks': ['Gazirani sokovi', 'Bibite gassate', 'Kohlensäurehaltige Getränke'],
@@ -66,7 +66,7 @@ const rows: Record<string, Row> = {
     'Espresso, macchiato, espresso lungo con latte freddo o caldo e altro',
     'Espresso, Macchiato, langer Espresso mit kalter oder warmer Milch und mehr',
   ],
-  Cappuccino: ['Kapućino', 'Cappuccino', 'Cappuccino'],
+  Cappuccino: ['Cappuccino','Cappuccino', 'Cappuccino'],
   'Instant coffee': ['Nescafé', 'Caffè solubile', 'Instantkaffee'],
   'Hot Chocolate': ['Topla čokolada', 'Cioccolata calda', 'Heiße Schokolade'],
   'Turkish Coffee': ['Turska kafa', 'Caffè turco', 'Türkischer Kaffee'],
@@ -82,7 +82,7 @@ const rows: Record<string, Row> = {
   Lemonade: ['Limunada', 'Limonata', 'Limonade'],
 
   // Carbonated
-  Tonic: ['Tonik', 'Acqua tonica', 'Tonic'],
+  'Evervess Tonic': ['Evervess Tonik', 'Evervess Acqua tonica', 'Evervess Tonic'],
 
   // Non-carbonated
   Apple: ['Jabuka', 'Mela', 'Apfel'],
