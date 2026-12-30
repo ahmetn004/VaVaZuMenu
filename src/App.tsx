@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import heroImg from './assets/vavazu.png'
+import heroImg from './assets/vavazu.webp'
 import { categories, formatItemPrice, type Category, type CategoryId, type MenuItem } from './menu'
 import { categoryIcons } from './components/Icons'
 import TiltCard from './components/TiltCard'
@@ -142,7 +142,7 @@ export default function App() {
                           </span>
                         )}
                       </span>
-                      <span className="mt-0.5 block truncate text-sm text-[#f6ead9]/50">{item.description ? t(item.description) : ''}</span>
+                      <span className="mt-0.5 block truncate text-sm text-[#f6ead9]/50">{item.variants ? item.variants.map((v) => t(v.label)).join(' / ') : item.description ? t(item.description) : ''}</span>
                     </span>
                     <span className="font-display shrink-0 text-lg text-[#e9c79a]">{formatItemPrice(item)}</span>
                   </button>
@@ -154,11 +154,21 @@ export default function App() {
 
         <footer className="px-6 pt-14 text-center text-xs text-[#f6ead9]/35">
           <p className="font-display text-xl text-[#f6ead9]/60">VaVaZu.</p>
-          <p className="mt-1">{t('All rights reserved · Made by Ahmet')}</p>
-          <a href="tel:+381600444111" className="mt-1 inline-block text-[11px] text-[#f6ead9]/35">
-            +381 60 0444 111
+          <p className="mt-1">{t('All rights reserved')}</p>
+          <p className="mt-3 text-[#f6ead9]/60">{t('Made by Ahmet Nisic')}</p>
+          <a href="tel:+381600444111" className="inline-block px-4 py-3 text-[#f6ead9]/60">
+            {t('Need a website? Call:')} 060 0444 111
           </a>
         </footer>
+
+        <div className="px-6 pt-6 text-center">
+          <a
+            href={import.meta.env.BASE_URL === '/' ? 'https://vavazu.vercel.app/' : '/'}
+            className="inline-flex min-h-[52px] items-center rounded-full bg-[#e9c79a] px-8 font-semibold text-[#1a100b] transition-transform active:scale-[0.98]"
+          >
+            {t('Back to the website')}
+          </a>
+        </div>
       </main>
 
       <ItemSheet item={selected?.item ?? null} category={selected?.category ?? null} onClose={() => setSelected(null)} />

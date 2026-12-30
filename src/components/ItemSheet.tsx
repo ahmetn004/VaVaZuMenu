@@ -9,20 +9,23 @@ type Props = {
   onClose: () => void
 }
 
+/** Resting pose of the coaster: slightly tilted back, turned by `y` degrees. */
+const pose = (y: number) => new DOMMatrix().rotateAxisAngle(1, 0, 0, 18).rotateAxisAngle(0, 1, 0, y)
+
 /** Bottom sheet with a drag-to-spin 3D drink "coaster" and size selector. */
 export default function ItemSheet({ item, category, onClose }: Props) {
   const { t } = useLang()
   const [size, setSize] = useState(0)
-  const [spin, setSpin] = useState(0)
+  const [spin, setSpin] = useState(() => pose(0))
   const [dragging, setDragging] = useState(false)
-  const start = useRef({ x: 0, spin: 0 })
+  const drag = useRef({ id: -1, x: 0, y: 0 })
   const open = !!item
 
   useEffect(() => {
     if (item) {
       setSize(0)
-      setSpin(-25)
-      const t = setTimeout(() => setSpin(0), 50)
+      setSpin(pose(-25))
+      const t = setTimeout(() => setSpin(pose(0)), 50)
       return () => clearTimeout(t)
     }
   }, [item])
@@ -30,6 +33,20 @@ export default function ItemSheet({ item, category, onClose }: Props) {
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
   }, [open])
+
+  // Turn around the screen axes, so the coaster follows the finger in any direction without limits.
+  const onSpin = (e: React.PointerEvent) => {
+    const last = drag.current
+    if (!dragging || e.pointerId !== last.id) return
+    const dx = e.clientX - last.x
+    const dy = e.clientY - last.y
+    if (!dx && !dy) return
+    drag.current = { id: last.id, x: e.clientX, y: e.clientY }
+    setSpin((m) => new DOMMatrix().rotateAxisAngle(-dy, dx, 0, Math.hypot(dx, dy) * 0.8).multiply(m))
+  }
+  const onSpinEnd = (e: React.PointerEvent) => {
+    if (e.pointerId === drag.current.id) setDragging(false)
+  }
 
   const price = item ? (item.variants?.[size]?.price ?? item.price) : 0
 
@@ -58,19 +75,20 @@ export default function ItemSheet({ item, category, onClose }: Props) {
         {item && category && (
           <>
             <div
-              className="relative mx-auto h-56 w-56 touch-none [perspective:800px]"
+              className="relative mx-auto h-56 w-56 touch-none select-none [perspective:800px]"
               onPointerDown={(e) => {
-                start.current = { x: e.clientX, spin }
+                if (dragging) return
+                drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY }
                 setDragging(true)
                 e.currentTarget.setPointerCapture(e.pointerId)
               }}
-              onPointerMove={(e) => dragging && setSpin(start.current.spin + (e.clientX - start.current.x) * 0.8)}
-              onPointerUp={() => setDragging(false)}
-              onPointerCancel={() => setDragging(false)}
+              onPointerMove={onSpin}
+              onPointerUp={onSpinEnd}
+              onPointerCancel={onSpinEnd}
             >
               <div
                 className={`relative h-full w-full [transform-style:preserve-3d] ${dragging ? '' : 'transition-transform duration-700 ease-out'}`}
-                style={{ transform: `rotateX(18deg) rotateY(${spin}deg)` }}
+                style={{ transform: spin.toString() }}
               >
                 {/* coin-like edge layers for real depth */}
                 {[...Array(6)].map((_, i) => (

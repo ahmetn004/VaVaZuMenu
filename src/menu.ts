@@ -69,8 +69,7 @@ export type Category = {
 
 export const CURRENCY = 'din'
 
-const small = 'Small'
-const large = 'Large'
+const l033 = '0.33 l'
 const l075 = '0.75 l'
 
 const water = (name: string, a: [string, number], b: [string, number], image: string): MenuItem => ({
@@ -165,11 +164,11 @@ export const categories: Category[] = [
     tagline: 'Mineral and spring water',
     image: waterImg,
     items: [
-      water('Aqua Viva', [small, 170], [l075, 300], img_aquaviva),
-      water('Knjaz Miloš', [small, 170], [l075, 300], img_knjazkisela),
-      { name: 'Knjaz Miloš Lemon', image: img_knjazlimun, price: 200 },
-      water('San Pellegrino', [small, 250], [large, 400], img_sanpellegrino),
-      water('Acqua Panna', [small, 250], [large, 400], img_acquapanna),
+      water('Aqua Viva', [l033, 170], [l075, 300], img_aquaviva),
+      water('Knjaz Miloš', [l033, 170], [l075, 300], img_knjazkisela),
+      { name: 'Knjaz Miloš Lemon', image: img_knjazlimun, description: l033, price: 200 },
+      water('San Pellegrino', [l033, 250], [l075, 400], img_sanpellegrino),
+      water('Acqua Panna', [l033, 250], [l075, 400], img_acquapanna),
     ],
   },
   {
