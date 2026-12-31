@@ -63,10 +63,10 @@ export default function App() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#140c08] via-[#140c08]/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 [transform:translateZ(60px)]">
               <p className="text-xs uppercase tracking-[0.25em] text-[#e9c79a]">{t("Today's menu")}</p>
-              <h1 className="font-display mt-2 text-[44px] leading-[0.95]">
-                {t('Sip slow.')}
+              <h1 className="font-display mt-2 text-[min(44px,calc((100vw-96px)/8.4))] leading-none text-balance">
+                {t('I’m at VaVaZu,')}
                 <br />
-                <em className="text-[#e9c79a]">{t('Stay awhile.')}</em>
+                <em className="text-[#e9c79a]">{t('come have a coffee.')}</em>
               </h1>
             </div>
           </TiltCard>

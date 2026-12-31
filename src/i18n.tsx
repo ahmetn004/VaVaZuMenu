@@ -17,8 +17,8 @@ const rows: Record<string, Row> = {
   // UI
   'Best on Balkan est. 1981': ['Najbolji na Balkanu od 1981.', 'Il migliore dei Balcani dal 1981', 'Der Beste auf dem Balkan seit 1981'],
   "Today's menu": ['Današnji meni', 'Il menu di oggi', 'Heutige Karte'],
-  'Sip slow.': ['Pijuckaj polako.', 'Sorseggia piano.', 'Langsam genießen.'],
-  'Stay awhile.': ['Ostani još malo.', 'Fermati ancora un po’.', 'Bleib noch ein wenig.'],
+  'I’m at VaVaZu,': ['Evo me u VaVaZu,', 'Sono al VaVaZu,', 'Bin im VaVaZu,'],
+  'come have a coffee.': ['hajd’ na kafu.', 'vieni a prendere un caffè.', 'komm auf einen Kaffee.'],
   'Menu categories': ['Kategorije menija', 'Categorie del menu', 'Menükategorien'],
   Explore: ['Istraži', 'Esplora', 'Entdecken'],
   'Swipe to spin, tap a card to open it': [
