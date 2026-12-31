@@ -7,6 +7,21 @@
   --font-script: 'Great Vibes', cursive;
 }
 
+/* Isti natpis kao na sajtu; font sadrži samo slova iz "VaVaZu." */
+@font-face {
+  font-family: 'VaVaZu Logo';
+  src: url('./assets/vavazu-logo.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@utility font-logo {
+  font-family: 'VaVaZu Logo', var(--font-display);
+  font-weight: 700;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.025em;
+}
+
 @utility font-display {
   font-family: var(--font-display);
   font-weight: 400;

@@ -48,7 +48,7 @@ export default function App() {
         {/* Header */}
         <header className="flex items-center justify-between px-6 pt-6">
           <div>
-            <p className="font-display text-3xl tracking-tight">
+            <p className="font-logo text-3xl">
               VaVaZu<span className="text-[#e9c79a]">.</span>
             </p>
             <p className="text-[11px] uppercase tracking-[0.25em] text-[#f6ead9]/40">{t('Best on Balkan est. 1981')}</p>
@@ -153,7 +153,7 @@ export default function App() {
         ))}
 
         <footer className="px-6 pt-14 text-center text-xs text-[#f6ead9]/35">
-          <p className="font-display text-xl text-[#f6ead9]/60">VaVaZu.</p>
+          <p className="font-logo text-xl text-[#f6ead9]/60">VaVaZu.</p>
           <p className="mt-1">{t('All rights reserved')}</p>
           <p className="mt-3 text-[#f6ead9]/60">{t('Made by Ahmet Nisic')}</p>
           <a href="tel:+381600444111" className="inline-block px-4 py-3 text-[#f6ead9]/60">
