@@ -19,6 +19,13 @@ export function Flag({ lang, className }: { lang: Lang; className?: string }) {
             ))}
           </>
         )}
+        {lang === 'sr' && (
+          <>
+            <rect width="24" height="8" fill="#c6363c" />
+            <rect y="8" width="24" height="8" fill="#0c4076" />
+            <rect y="16" width="24" height="8" fill="#fff" />
+          </>
+        )}
         {lang === 'en' && (
           <>
             <rect width="24" height="24" fill="#012169" />

@@ -1,17 +1,18 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
-export type Lang = 'bs' | 'en' | 'it' | 'de'
+export type Lang = 'bs' | 'sr' | 'en' | 'it' | 'de'
 
 export const LANGS: { id: Lang; name: string }[] = [
   { id: 'bs', name: 'Bosanski' },
+  { id: 'sr', name: 'Srpski' },
   { id: 'en', name: 'English' },
   { id: 'it', name: 'Italiano' },
   { id: 'de', name: 'Deutsch' },
 ]
 
-type Row = [bs: string, it: string, de: string]
+type Row = [bs: string, it: string, de: string, sr?: string]
 
-/** English text -> [Bosnian, Italian, German]. Anything missing falls back to the English text. */
+/** English text -> [Bosnian, Italian, German, Serbian]. Serbian is given only where it differs from Bosnian. Anything missing falls back to the English text. */
 const rows: Record<string, Row> = {
   // UI
   'Best on Balkan est. 1981': ['Najbolji na Balkanu od 1981.', 'Il migliore dei Balcani dal 1981', 'Der Beste auf dem Balkan seit 1981'],
@@ -38,7 +39,7 @@ const rows: Record<string, Row> = {
   drinks: ['pića', 'bevande', 'Getränke'],
   '0.33 l': ['0,33 l', '0,33 l', '0,33 l'],
   '0.75 l': ['0,75 l', '0,75 l', '0,75 l'],
-  Juices: ['Cijeđeni', 'Spremute', 'Säfte'],
+  Juices: ['Cijeđeni', 'Spremute', 'Säfte', 'Ceđeni'],
   Fizzy: ['Gazirani', 'Frizzanti', 'Sprudel'],
   Still: ['Negazirani', 'Non gassate', 'Still'],
   Energy: ['Energetska', 'Energy', 'Energy'],
@@ -49,8 +50,8 @@ const rows: Record<string, Row> = {
   // Categories
   'Hot drinks & coffee': ['Topli napici i kafa', 'Bevande calde e caffè', 'Heißgetränke & Kaffee'],
   'Julius Meinl coffee': ['Julius Meinl kafa', 'Caffè Julius Meinl', 'Julius Meinl Kaffee'],
-  'Fresh juices': ['Cijeđeni sokovi', 'Spremute', 'Frisch gepresste Säfte'],
-  'Squeezed to order': ['Cijeđeno po narudžbi', 'Spremuto al momento', 'Frisch auf Bestellung gepresst'],
+  'Fresh juices': ['Cijeđeni sokovi', 'Spremute', 'Frisch gepresste Säfte', 'Ceđeni sokovi'],
+  'Squeezed to order': ['Cijeđeno po narudžbi', 'Spremuto al momento', 'Frisch auf Bestellung gepresst', 'Ceđeno po narudžbini'],
   'Carbonated drinks': ['Gazirani sokovi', 'Bibite gassate', 'Kohlensäurehaltige Getränke'],
   'Pepsi corporation': ['Pepsi korporacija', 'Gruppo Pepsi', 'Pepsi-Konzern'],
   'Non-carbonated drinks': ['Negazirani sokovi', 'Bibite non gassate', 'Stille Getränke'],
@@ -67,6 +68,7 @@ const rows: Record<string, Row> = {
     'Espresso, macchiato, duži espresso s hladnim ili toplim mlijekom i drugo',
     'Espresso, macchiato, espresso lungo con latte freddo o caldo e altro',
     'Espresso, Macchiato, langer Espresso mit kalter oder warmer Milch und mehr',
+    'Espresso, macchiato, duži espresso sa hladnim ili toplim mlekom i drugo',
   ],
   Cappuccino: ['Cappuccino','Cappuccino', 'Cappuccino'],
   'Instant coffee': ['Nescafé', 'Caffè solubile', 'Instantkaffee'],
@@ -80,7 +82,7 @@ const rows: Record<string, Row> = {
   ],
 
   // Fresh juices
-  'Fresh Orange Juice': ['Cijeđena narandža', 'Spremuta d’arancia', 'Frisch gepresster Orangensaft'],
+  'Fresh Orange Juice': ['Cijeđena narandža', 'Spremuta d’arancia', 'Frisch gepresster Orangensaft', 'Ceđena narandža'],
   Lemonade: ['Limunada', 'Limonata', 'Limonade'],
 
   // Carbonated
@@ -102,12 +104,13 @@ const rows: Record<string, Row> = {
     'Razne vrste, ponuda se mijenja',
     'Vari tipi, l’offerta cambia',
     'Verschiedene Sorten, das Angebot wechselt',
+    'Razne vrste, ponuda se menja',
   ],
   Cup: ['Kup', 'Coppa', 'Becher'],
   'Chocolate or fruit': ['Čokoladni ili voćni', 'Al cioccolato o alla frutta', 'Schoko oder Frucht'],
 }
 
-const index: Record<Lang, number | null> = { en: null, bs: 0, it: 1, de: 2 }
+const index: Record<Lang, number | null> = { en: null, bs: 0, it: 1, de: 2, sr: 3 }
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (s: string) => string }
 
@@ -123,12 +126,12 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     localStorage.setItem('lang', lang)
-    document.documentElement.lang = lang
+    document.documentElement.lang = lang === 'sr' ? 'sr-Latn' : lang
   }, [lang])
 
   const t = (s: string) => {
     const i = index[lang]
-    return i === null ? s : (rows[s]?.[i] ?? s)
+    return i === null ? s : (rows[s]?.[i] ?? (lang === 'sr' ? rows[s]?.[0] : undefined) ?? s)
   }
   return <LangContext.Provider value={{ lang, setLang, t }}>{children}</LangContext.Provider>
 }
